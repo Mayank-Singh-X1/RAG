@@ -2,7 +2,7 @@
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
-from tools import Tools, FUNTION_NAME_TO_FUNCTION
+from tools import Tools, FUNCTION_NAME_TO_FUNCTION
 import json
 
 load_dotenv()
@@ -54,7 +54,7 @@ while True:
                 tool_call.function.arguments or "{}"
             )
 
-            tool_function = FUNTION_NAME_TO_FUNCTION.get(func_name)
+            tool_function = FUNCTION_NAME_TO_FUNCTION.get(func_name)
 
             if tool_function is None:
                 result = "Error: Unknown tool"
