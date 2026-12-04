@@ -1,5 +1,7 @@
 from datetime import datetime
 import requests
+import json
+from Utilities.utilities import log
 
 def get_current_time():
     return datetime.now().strftime("%d/%m/%Y, %H:%M:%S")
@@ -11,6 +13,20 @@ def get_city_weather(city):
 
 def get_user_city():
     return "mumbai"
+
+#run tool
+def runTool(tool_call):
+    func_name = tool_call.function.name
+    func_args = json.loads(tool_call.function.arguments or "{}")
+    log(f"Function name: {func_name}")
+    log(f"Function args: {func_args}")
+
+    tool_function = FUNCTION_NAME_TO_FUNCTION.get(func_name)
+    result = tool_function(**func_args)
+    log(f"  ->{result}")
+    return result
+
+
 
 #tools
 Tools = [

@@ -1,8 +1,8 @@
-
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
-from tools import Tools, FUNCTION_NAME_TO_FUNCTION
+from Utilities.utilities import log
+from tools import Tools, runTool
 import json
 
 load_dotenv()
@@ -39,16 +39,11 @@ while True:
         if not msg.tool_calls:
             break
 
+        log(f"Tool calls: {msg.tool_calls}")
         messages.append(msg)
 
         for tool_call in msg.tool_calls:
-
-            func_name = tool_call.function.name
-            func_args = json.loads(tool_call.function.arguments or "{}")
-
-            tool_function = FUNCTION_NAME_TO_FUNCTION.get(func_name)
-            result = tool_function(**func_args)
-
+            result  = runTool(tool_call)
             # Send tool result back to LLM
             messages.append({
                 "role": "tool",
